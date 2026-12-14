@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "702914552317",
+    "project_id": "debug-94998",
+    "storage_bucket": "debug-94998.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:702914552317:android:9b952a8b6879d590bb3994",
+        "android_client_info": {
+          "package_name": "com.allever.debug.google.config.project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzkG-RF31Pb1v4Ahzk40FCT2t2aL_Ia44"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
