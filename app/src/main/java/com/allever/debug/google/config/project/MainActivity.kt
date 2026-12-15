@@ -1,8 +1,6 @@
 package com.allever.debug.google.config.project
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
+import android.app.NotificationManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.app.ActivityCompat
+import com.allever.debug.google.config.project.core.NotifyManager
 import com.allever.debug.google.config.project.core.toast
 import com.allever.debug.google.config.project.ui.theme.Black
 import com.allever.debug.google.config.project.ui.theme.DebugGoogleConfigProjectTheme
@@ -32,10 +30,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val data = mutableListOf<Data>().apply {
-            add(Data("FCM 推送", "firebase cloud messaging") {
-                toast(it.title)
-                //请求通知权限
-                requestNotification()
+            add(Data("FCM 推送", "firebase cloud messaging") { data ->
+                toast(data.title)
+                //配置通知渠道 + 请求权限
+                NotifyManager.createChannels(listOf(
+                    NotifyManager.ChannelConfig("channel_fcm", "FCM 推送", importance = NotificationManager.IMPORTANCE_DEFAULT),
+                    NotifyManager.ChannelConfig("channel_default", "默认通知", importance = NotificationManager.IMPORTANCE_DEFAULT)
+                ))
+                if (!NotifyManager.hasNotificationPermission(this@MainActivity)) {
+                    NotifyManager.requestNotificationPermission(this@MainActivity, 0x01)
+                }
             })
             add(Data("谷歌登录", "google login") {
                 toast(it.title)
@@ -78,17 +82,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-        }
-    }
-
-    private fun requestNotification() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                0x01
-            )
         }
     }
 
